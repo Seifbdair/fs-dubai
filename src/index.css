@@ -1,0 +1,8 @@
+@font-face{font-family:'Al Jazeera Arabic';font-weight:400;font-display:swap;src:url('/fonts/Aljazeera%20Regular.ttf') format('truetype')}
+@font-face{font-family:'Al Jazeera Arabic';font-weight:700;font-display:swap;src:url('/fonts/Aljazeera%20bold.ttf') format('truetype')}
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}
+body{@apply overflow-x-hidden bg-canvas font-sans leading-[1.8] text-body antialiased}
+h1,h2,h3,h4{@apply text-ink leading-snug}
+*:focus-visible{outline:2px solid #B58938;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
