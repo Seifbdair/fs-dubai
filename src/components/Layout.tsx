@@ -21,7 +21,7 @@ function Navbar() {
   const [hover, setHover] = useState('')
   const { pathname } = useLocation()
   useEffect(() => { setHover('') }, [pathname])
-  const cls = ({ isActive }: { isActive: boolean }) => `shrink-0 whitespace-nowrap rounded-md border-b-2 px-1.5 py-1.5 text-[12px] font-bold transition-all duration-200 md:text-[13px] xl:px-2 xl:py-2 xl:text-[14px] min-[1500px]:text-[15px] ${isActive ? 'border-bronze bg-bronze/10 text-[#8A6A1F]' : 'border-transparent text-ink hover:-translate-y-0.5 hover:bg-bronze/20 hover:text-[#8A6A1F]'}`
+  const cls = ({ isActive }: { isActive: boolean }) => `shrink-0 whitespace-nowrap rounded-md border-b-2 px-1.5 py-1.5 text-[13px] font-bold transition-all duration-200 md:text-[14px] xl:px-2 xl:py-2 xl:text-[15px] min-[1500px]:text-[16px] ${isActive ? 'border-bronze bg-bronze/10 text-[#8A6A1F]' : 'border-transparent text-ink hover:-translate-y-0.5 hover:bg-bronze/20 hover:text-[#8A6A1F]'}`
   // على شاشات اللمس الكبيرة: أول نقرة تفتح القائمة الفرعية، والثانية تنتقل للصفحة
   const tap = (to: string) => (e: MouseEvent) => {
     if (dd[to] && window.matchMedia('(min-width:768px) and (hover: none)').matches && hover !== to) { e.preventDefault(); setHover(to) }
@@ -34,7 +34,7 @@ function Navbar() {
       <header className="sticky top-0 z-50 border-b border-line bg-paper shadow-soft">
         <div className="mx-auto flex max-w-[1500px] flex-col items-center gap-1 px-3 py-1.5 md:flex-row md:gap-3">
           <Link to="/" aria-label={INSTITUTE} className="flex shrink-0 items-center gap-3 xl:gap-4">
-          <img src="/assets/logo.png" alt="شعار المعهد" className="h-12 w-auto md:h-14 xl:h-20" />
+          <img src="/assets/logo.png" alt="شعار المعهد" className="h-16 w-auto md:h-20 xl:h-28" />
           <span className="flex flex-col items-center gap-0">
             <b dir="ltr" className="font-serif text-xs font-bold uppercase leading-none tracking-[.14em] text-ink md:text-sm xl:text-lg">Foreign Strategic</b>
             <span dir="ltr" className="font-serif text-[7px] font-semibold uppercase leading-none tracking-[.2em] text-bronze xl:text-[10px]">For Educational Service L.L.C Institute</span>
@@ -48,7 +48,7 @@ function Navbar() {
                 {dd[to] && hover === to && <ul className={`absolute top-full z-50 hidden w-72 max-w-[calc(100vw-1.5rem)] rounded-md border border-bronze/50 bg-slate py-2 shadow-soft md:block ${i < 5 ? 'start-0' : 'end-0'}`}>
                   {dd[to].map((d) => <li key={d.to}><Link to={d.to} className="block px-4 py-2 text-sm font-semibold text-[#E8E2D9] hover:bg-bronze/10 hover:text-bronzeHi">{d.l}</Link></li>)}</ul>}
               </li>))}</ul>
-            <Link to="/contact" className="ms-2 shrink-0 whitespace-nowrap rounded-md bg-bronze px-3 py-1.5 text-[12px] font-bold text-slate transition-all duration-200 hover:-translate-y-0.5 hover:bg-bronzeHi hover:shadow-soft md:text-[13px] xl:ms-3 xl:px-5 xl:py-2.5 xl:text-[14px] min-[1500px]:text-[15px]">تواصل معنا</Link>
+            <Link to="/contact" className="ms-2 shrink-0 whitespace-nowrap rounded-md bg-bronze px-3 py-1.5 text-[13px] font-bold text-slate transition-all duration-200 hover:-translate-y-0.5 hover:bg-bronzeHi hover:shadow-soft md:text-[14px] xl:ms-3 xl:px-5 xl:py-2.5 xl:text-[15px] min-[1500px]:text-[16px]">تواصل معنا</Link>
           </nav>
         </div>
       </header>

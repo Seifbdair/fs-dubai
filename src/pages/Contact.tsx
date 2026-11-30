@@ -61,7 +61,6 @@ export default function ContactPage() {
         <div><L>الرسالة</L><textarea rows={4} className={inp} value={f.msg} onChange={set('msg')} placeholder="اكتب استفسارك هنا" /><E k="msg" /></div>
         <div className="flex flex-wrap gap-2 text-sm font-semibold">
           <button onClick={send} disabled={sending} className="rounded-md bg-bronze px-5 py-2.5 text-slate hover:bg-bronzeHi disabled:opacity-60">{sending ? 'جارٍ الإرسال…' : 'إرسال الاستفسار'}</button>
-          <button onClick={() => act('mail')} className="rounded-md bg-slate px-4 py-2.5 text-white">فتح البريد الإلكتروني</button>
           <button onClick={() => act('copy')} className="rounded-md border border-line px-4 py-2.5 text-ink hover:border-bronze">نسخ نص الاستفسار</button></div></form></div></Section>
     <AnimatePresence>{toast && <motion.div role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="fixed bottom-6 start-6 z-[80] rounded-md bg-slate px-5 py-3 text-white shadow-soft">{toast}</motion.div>}</AnimatePresence></>)
 }

@@ -5,6 +5,8 @@ import { X } from 'lucide-react'
 import { social } from '../data/instituteData'
 
 export const wrap = 'mx-auto max-w-6xl px-5'
+// حجم نص الفقرات: ما يعادل 14pt في Word (≈ 18.67px)
+export const body14 = 'text-[1.167rem] leading-[2]'
 export const card = 'rounded-lg border border-line bg-paper p-6 shadow-soft'
 
 export function Btn({ to, onClick, children, ghost }: { to?: string; onClick?: () => void; children: ReactNode; ghost?: boolean }) {
@@ -24,7 +26,7 @@ export const PageHead = ({ title, sub }: { title: string; sub?: string }) => (
 
 export function Img({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const [bad, setBad] = useState(false)
-  return bad ? <div role="img" aria-label={alt} className={className} style={{ background: 'linear-gradient(135deg,#F2EFE9,#B58938 160%)' }} />
+  return bad ? <div role="img" aria-label={alt} className={className} style={{ background: 'linear-gradient(135deg,#F2EFE9,#B58938 160%)', minHeight: 200 }} />
     : <img src={src} alt={alt} className={className} onError={() => setBad(true)} loading="lazy" />
 }
 
@@ -52,14 +54,26 @@ const paths: Record<string, ReactNode> = {
   facebook: <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.7v3.1h2.7v8h3.1Z" />,
 }
 
+const kind = (href: string) => /tiktok/.test(href) ? 'tiktok' : /instagram/.test(href) ? 'instagram' : /facebook|fb\./.test(href) ? 'facebook' : 'x'
+
 export function SocialIcons({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
     <span className={`flex items-center gap-3 ${className}`}>
       {social.map((s) => (
-        <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} title={s.name} className="transition-colors hover:text-bronze">
-          <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">{paths[s.id]}</svg>
+        <a key={s.href} href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} title={s.name} className="transition-colors hover:text-bronze">
+          <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">{paths[kind(s.href)]}</svg>
         </a>
       ))}
     </span>
+  )
+}
+
+// صورة بإطار ذهبي مزدوج (مثل الموقع الإنجليزي)
+export function FramedImg({ src, alt, ratio = 'aspect-[16/9]' }: { src: string; alt: string; ratio?: string }) {
+  return (
+    <div className="relative rounded-[1.7rem_1.2rem_1.9rem_1.2rem] bg-gradient-to-br from-[#FFF0B8] via-[#D9A43A] to-[#A97120] p-2 shadow-soft">
+      <div className="pointer-events-none absolute inset-1 z-10 rounded-[1.4rem_1rem_1.6rem_1rem] border border-[#FFF8DE]/90" />
+      <Img src={src} alt={alt} className={`${ratio === 'auto' ? 'h-auto' : `${ratio} object-cover`} w-full rounded-[1.2rem_0.8rem_1.4rem_0.8rem]`} />
+    </div>
   )
 }

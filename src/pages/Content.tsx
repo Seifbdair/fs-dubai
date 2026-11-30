@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import * as D from '../data/instituteData'
-import { Btn, SocialIcons, card, H2, Img, Modal, PageHead, Section } from '../components/ui'
+import { FramedImg, Btn, body14, SocialIcons, card, H2, Img, Modal, PageHead, Section } from '../components/ui'
 
 export function About() {
   return (<><PageHead title="من نحن" sub="معهد خدمات الدعم التعليمي والتدريب المهني في دبي." />
-    <Section><div className="grid items-center gap-8 md:grid-cols-2"><Img src="/assets/12345.jpg" alt="قاعة المؤتمرات" className="aspect-[4/3] w-full rounded-lg object-cover" />
-      <p>يلتزم معهد الإستراتيجيات الإقليمية للخدمات التعليمية بتطوير الكفاءات المهنية في قطاع الرعاية الصحية ومجالات الإدارة من خلال التفكير الاستراتيجي، والتدريب المبتكر، والمنهجيات الاستشرافية لإدارة الرعاية الصحية.</p></div></Section>
+    <Section><div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]"><FramedImg src="/assets/3.jpeg" alt="قاعة المؤتمرات" ratio="auto" />
+      <p className={body14}>يلتزم معهد الإستراتيجيات الإقليمية للخدمات التعليمية بتطوير الكفاءات المهنية في قطاع الرعاية الصحية ومجالات الإدارة من خلال التفكير الاستراتيجي، والتدريب المبتكر، والمنهجيات الاستشرافية لإدارة الرعاية الصحية.</p></div></Section>
     <Section alt><H2>الرؤية والرسالة والفلسفة</H2><div className="grid gap-5 md:grid-cols-2">{D.aboutModal.map((a) => <div key={a.t} className={card}><h3 className="font-bold">{a.t}</h3><p>{a.d}</p></div>)}</div></Section>
     <Section><H2>المحاور الاستراتيجية</H2><div className="mb-8 grid gap-5 md:grid-cols-2">{D.pillars.map((p) => <div key={p} className={`${card} border-s-4 border-s-bronze text-xl font-bold text-ink`}>{p}</div>)}</div>
       <H2>القيم التعليمية</H2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{D.values.map((v) => <div key={v} className={card}>{v}</div>)}</div></Section></>)
@@ -64,7 +64,7 @@ export function HumanCapital() {
   return (<><PageHead title="رأس المال البشري" />
     <Section><div className="mb-6 flex flex-wrap gap-2" role="tablist">{D.hcPeople.map((p, i) => (
       <button key={p.id} role="tab" aria-selected={cur.id === p.id} onClick={() => setTab(p.id)}
-        className={`rounded-md border px-5 py-2 ${cur.id === p.id ? 'border-bronze bg-bronze text-slate' : 'border-line bg-paper'}`}>0{i + 1} {p.t}</button>))}</div>
+        className={`rounded-md border px-5 py-2 ${cur.id === p.id ? 'border-bronze bg-bronze text-slate' : 'border-line bg-paper'}`}> {p.t}</button>))}</div>
       <div className={card}><h2 className="mb-2 text-2xl font-bold">{cur.t}</h2><p>{cur.d}</p></div></Section></>)
 }
 
