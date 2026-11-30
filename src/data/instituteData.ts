@@ -1,7 +1,7 @@
 export const KHDA = '634383'
 export const INSTITUTE = 'الإستراتيجيات الإقليمية للخدمات التعليمية ذ.م.م'
 export const SUBTITLE = 'معهد خدمات الدعم التعليمي'
-export const CONTACT = { phone: '+971 4 511 8993', tel: '+97145118993', email: 'saifahbdeer@gmail.com' , formKey: '' } // formKey: مفتاح Web3Forms (انظر الشرح) — إن تُرك فارغاً يُفتح البريد بدل الإرسال المباشر
+export const CONTACT = { phone: '+971 4 511 8993', tel: '+97145118993', email: 'saifahbdeer@gmail.com' , formKey: '56b08a9a-12d7-445f-9714-cce3533a3311' } // formKey: مفتاح Web3Forms (انظر الشرح) — إن تُرك فارغاً يُفتح البريد بدل الإرسال المباشر
 export const social = [
   { id: 'tiktok', name: 'تيك توك', href: 'https://www.tiktok.com/@foreign.strategies?_r=1&_t=ZS-9BQUz7bCNMI' },
   { id: 'instagram', name: 'إنستغرام', href: 'https://www.instagram.com/foreign_strategies?fqnt=MXc5dWNwcDRkOXVnNg==' },
