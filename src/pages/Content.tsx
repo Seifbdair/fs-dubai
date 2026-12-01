@@ -64,7 +64,7 @@ export function HumanCapital() {
   return (<><PageHead title="رأس المال البشري" />
     <Section><div className="mb-6 flex flex-wrap gap-2" role="tablist">{D.hcPeople.map((p, i) => (
       <button key={p.id} role="tab" aria-selected={cur.id === p.id} onClick={() => setTab(p.id)}
-        className={`rounded-md border px-5 py-2 ${cur.id === p.id ? 'border-bronze bg-bronze text-slate' : 'border-line bg-paper'}`}> {p.t}</button>))}</div>
+        className={`rounded-md border px-5 py-2 ${cur.id === p.id ? 'border-bronze bg-bronze text-slate' : 'border-line bg-paper'}`}>0{i + 1} {p.t}</button>))}</div>
       <div className={card}><h2 className="mb-2 text-2xl font-bold">{cur.t}</h2><p>{cur.d}</p></div></Section></>)
 }
 
@@ -88,4 +88,13 @@ export function Resources() {
         : <Link key={r} to="/contact" className={`${card} hover:border-bronze`}>{inner}</Link>})}</div>
       <div className="mt-10"><SocialIcons size={26} className="gap-5 text-ink" /></div></Section>
     <Modal open={policy} onClose={() => setPolicy(false)} title="السياسات المؤسسية"><ul className="list-inside list-disc space-y-2">{D.policies.map((p) => <li key={p}>{p}</li>)}</ul></Modal></>)
+}
+
+export function RegionalStrategies() {
+  return (<><PageHead title="مفهوم الإستراتيجيات الإقليمية" />
+    <Section><div className="space-y-5"><p className={body14}>{D.regional.full}</p><p className={body14}>{D.regional.second}</p></div></Section>
+    <Section alt><H2>الأبعاد الرئيسية للإستراتيجيات الإقليمية</H2>
+      <ol className="space-y-3">{D.regional.dims.map(([t, d], i) => (
+        <li key={t} className={`${card} flex gap-4`}><span className="font-bold text-[#8A6A1F]">{i + 1}.</span><p className={body14}><b className="text-ink">{t}</b> : {d}</p></li>))}</ol>
+      <div className="mx-auto mt-8 w-full max-w-3xl"><FramedImg src="/assets/4.png" alt="غرفة عمليات ومتابعة دولية" ratio="aspect-[16/9]" /></div></Section></>)
 }
