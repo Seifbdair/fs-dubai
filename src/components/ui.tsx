@@ -1,7 +1,7 @@
-import { ReactNode, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { ReactNode, useEffect, useId, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { social } from '../data/instituteData'
 
 export const wrap = 'mx-auto max-w-6xl px-5'
@@ -14,13 +14,13 @@ export function Btn({ to, onClick, children, ghost }: { to?: string; onClick?: (
   return to ? <Link to={to} className={c}>{children}</Link> : <button onClick={onClick} className={c}>{children}</button>
 }
 
-export const Section = ({ children, alt }: { children: ReactNode; alt?: boolean }) => (
-  <section className={alt ? 'bg-sand' : ''}><div className={`${wrap} py-16 md:py-24`}>{children}</div></section>
+export const Section = ({ children, alt, tight }: { children: ReactNode; alt?: boolean; tight?: boolean }) => (
+  <section className={alt ? 'bg-sand' : ''}><div className={`${wrap} ${tight ? 'py-8 md:py-12' : 'py-16 md:py-24'}`}>{children}</div></section>
 )
 export const H2 = ({ children }: { children: ReactNode }) => <h2 className="mb-8 text-3xl font-bold">{children}</h2>
 
 export const PageHead = ({ title, sub }: { title: string; sub?: string }) => (
-  <div className="border-b border-line bg-sand"><div className={`${wrap} py-14`}>
+  <div className="border-b border-line bg-sand"><div className={`${wrap} py-10`}>
     <h1 className="text-4xl font-bold md:text-5xl">{title}</h1>{sub && <p className="mt-3 max-w-2xl text-lg">{sub}</p>}</div></div>
 )
 
@@ -47,21 +47,38 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
   )
 }
 
-const paths: Record<string, ReactNode> = {
-  tiktok: <path d="M16.6 3c.3 2.1 1.5 3.5 3.4 3.7v3.2a8.8 8.8 0 0 1-3.4-.9v6.5a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.2.1v3.3a2.7 2.7 0 1 0 1.5 2.4V3h3.1Z" />,
-  x: <path d="M22 5.9a8.2 8.2 0 0 1-2.4.7 4.2 4.2 0 0 0 1.8-2.3 8.3 8.3 0 0 1-2.7 1 4.1 4.1 0 0 0-7 3.7 11.7 11.7 0 0 1-8.5-4.3 4.1 4.1 0 0 0 1.3 5.5 4.1 4.1 0 0 1-1.9-.5v.1a4.1 4.1 0 0 0 3.3 4 4.2 4.2 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.9A8.3 8.3 0 0 1 2 18.5a11.7 11.7 0 0 0 17.9-9.9v-.5A8.3 8.3 0 0 0 22 5.9Z" />,
-  instagram: <><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="17.8" cy="6.6" r="1.1" /></>,
-  facebook: <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.7v3.1h2.7v8h3.1Z" />,
-}
+const TIKTOK = 'M16.6 3c.3 2.1 1.5 3.5 3.4 3.7v3.2a8.8 8.8 0 0 1-3.4-.9v6.5a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.2.1v3.3a2.7 2.7 0 1 0 1.5 2.4V3h3.1Z'
+const FB_F = 'M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.7v3.1h2.7v8h3.1Z'
+const BIRD = 'M22 5.9a8.2 8.2 0 0 1-2.4.7 4.2 4.2 0 0 0 1.8-2.3 8.3 8.3 0 0 1-2.7 1 4.1 4.1 0 0 0-7 3.7 11.7 11.7 0 0 1-8.5-4.3 4.1 4.1 0 0 0 1.3 5.5 4.1 4.1 0 0 1-1.9-.5v.1a4.1 4.1 0 0 0 3.3 4 4.2 4.2 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.9A8.3 8.3 0 0 1 2 18.5a11.7 11.7 0 0 0 17.9-9.9v-.5A8.3 8.3 0 0 0 22 5.9Z'
 
 const kind = (href: string) => /tiktok/.test(href) ? 'tiktok' : /instagram/.test(href) ? 'instagram' : /facebook|fb\./.test(href) ? 'facebook' : 'x'
 
-export function SocialIcons({ size = 18, className = '' }: { size?: number; className?: string }) {
+const brandNames: Record<string, string> = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', x: 'X' }
+
+// شعارات المنصات بألوانها الأصلية (dark: خلفية داكنة، فيصبح حرف تيك توك الأساسي أبيض)
+function Logo({ kind: k, size, dark }: { kind: string; size: number; dark: boolean }) {
+  const uid = useId().replace(/:/g, '')
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+      {k === 'tiktok' && <><path d={TIKTOK} fill="#25F4EE" transform="translate(-0.8 0.6)" /><path d={TIKTOK} fill="#FE2C55" transform="translate(0.8 -0.6)" /><path d={TIKTOK} fill={dark ? '#FFFFFF' : '#000000'} /></>}
+      {k === 'instagram' && <>
+        <defs><linearGradient id={`ig${uid}`} gradientUnits="userSpaceOnUse" x1="2" y1="22" x2="22" y2="2"><stop offset="0" stopColor="#FEDA77" /><stop offset=".25" stopColor="#F58529" /><stop offset=".5" stopColor="#DD2A7B" /><stop offset=".75" stopColor="#8134AF" /><stop offset="1" stopColor="#515BD4" /></linearGradient></defs>
+        <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4" fill="none" stroke={`url(#ig${uid})`} strokeWidth="2" />
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke={`url(#ig${uid})`} strokeWidth="2" />
+        <circle cx="17.4" cy="6.6" r="1.2" fill={`url(#ig${uid})`} /></>}
+      {k === 'facebook' && <path d={FB_F} fill="#1877F2" />}
+      {k === 'x' && <path d={BIRD} fill="#1DA1F2" />}
+    </svg>
+  )
+}
+
+export function SocialIcons({ size = 18, className = '', labelClass = 'text-xs', dark = false }: { size?: number; className?: string; labelClass?: string; dark?: boolean }) {
+  return (
+    <span className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${className}`}>
       {social.map((s) => (
-        <a key={s.href} href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} title={s.name} className="transition-colors hover:text-bronze">
-          <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">{paths[kind(s.href)]}</svg>
+        <a key={s.href} href={s.href} target="_blank" rel="noreferrer" aria-label={brandNames[kind(s.href)]} title={brandNames[kind(s.href)]} className="flex items-center gap-2 transition-colors hover:text-bronze">
+          <span className={labelClass} dir="ltr">{brandNames[kind(s.href)]}</span>
+          <Logo kind={kind(s.href)} size={size} dark={dark} />
         </a>
       ))}
     </span>
@@ -76,4 +93,11 @@ export function FramedImg({ src, alt, ratio = 'aspect-[16/9]' }: { src: string; 
       <Img src={src} alt={alt} className={`${ratio === 'auto' ? 'h-auto' : `${ratio} object-cover`} w-full rounded-[1.2rem_0.8rem_1.4rem_0.8rem]`} />
     </div>
   )
+}
+
+// زر «عودة»: يرجع إلى الصفحة (والمكان) التي دخلت منها، وإن فُتح الرابط مباشرة يذهب للرئيسية
+export function BackButton() {
+  const nav = useNavigate()
+  const { key } = useLocation()
+  return <Btn onClick={() => (key !== 'default' ? nav(-1) : nav('/'))}><ArrowRight size={18} className="me-2 inline" />عودة</Btn>
 }

@@ -4,12 +4,48 @@ import { Search } from 'lucide-react'
 import * as D from '../data/instituteData'
 import { FramedImg, Btn, body14, SocialIcons, card, H2, Img, Modal, PageHead, Section } from '../components/ui'
 
+const aboutAreas = [
+  ['الإستراتيجيات والعلاقات الدولية', 'فهم التحولات الجيوسياسية والاقتصادية وتطوير الرؤى الاستراتيجية.'],
+  ['الدراسات المستقبلية والاستشراف الاستراتيجي', 'تحليل الاتجاهات واستشراف الفرص والتحديات المستقبلية.'],
+  ['إدارة الأعمال والقيادة', 'تطوير المهارات القيادية والإدارية وتعزيز الأداء المؤسسي.'],
+  ['المالية والمحاسبة', 'الإدارة المالية والتحليل المالي والمعايير المحاسبية الدولية.'],
+  ['الحوكمة والامتثال', 'التشريعات والرقابة المؤسسية وإدارة المخاطر ومكافحة غسل الأموال.'],
+  ['التكنولوجيا والذكاء الاصطناعي', 'توظيف التقنيات الحديثة والذكاء الاصطناعي في تطوير الأعمال والمؤسسات.'],
+  ['التدريب والتطوير المهني', 'إعداد الكفاءات البشرية ورفع مستوى الأداء والتميز المهني.'],
+]
+
 export function About() {
+  const h = 'text-2xl font-bold'
+  const pic = 'mx-auto w-full max-w-2xl'
   return (<><PageHead title="من نحن" sub="معهد خدمات الدعم التعليمي والتدريب المهني في دبي." />
-    <Section><div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]"><FramedImg src="/assets/3.jpeg" alt="قاعة المؤتمرات" ratio="auto" />
+    <Section tight><div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]"><FramedImg src="/assets/3.jpeg" alt="قاعة المؤتمرات" ratio="auto" />
       <p className={body14}>يلتزم معهد الإستراتيجيات الإقليمية للخدمات التعليمية بتطوير الكفاءات المهنية في قطاع الرعاية الصحية ومجالات الإدارة من خلال التفكير الاستراتيجي، والتدريب المبتكر، والمنهجيات الاستشرافية لإدارة الرعاية الصحية.</p></div></Section>
-    <Section alt><H2>الرؤية والرسالة والفلسفة</H2><div className="grid gap-5 md:grid-cols-2">{D.aboutModal.map((a) => <div key={a.t} className={card}><h3 className="font-bold">{a.t}</h3><p>{a.d}</p></div>)}</div></Section>
-    <Section><H2>المحاور الاستراتيجية</H2><div className="mb-8 grid gap-5 md:grid-cols-2">{D.pillars.map((p) => <div key={p} className={`${card} border-s-4 border-s-bronze text-xl font-bold text-ink`}>{p}</div>)}</div>
+    <Section alt tight><div id="overview" className="mx-auto max-w-4xl scroll-mt-28 space-y-6">
+      <h2 className="text-3xl font-bold">نبذة عن المعهد</h2>
+      <h2 className={h}>المؤهلات الأكاديمية والخبرات المهنية</h2>
+      <p className={body14}>ينطلق المعهد من رؤية مؤسسه ، المستندة إلى خلفية أكاديمية ومهنية راسخة ، اكتسبها من خلال التعليم العالي في عدد من المؤسسات الجامعية المرموقة في دولة الإمارات العربية المتحدة ، وفي مقدمتها الجامعة البريطانية في دبي ، بما تتميز به من مكانة أكاديمية وتوجه علمي ومخرجات تعليمية متخصصة.</p>
+      <h2 className={h}>فريق إداري وهيئة تدريبية متميزة</h2>
+      <p className={body14}>ويستند المعهد في توجهه المؤسسي إلى الخبرات العلمية والمهنية لكفاءات وخريجين من مستويات تأهيل أكاديمي ومهني متقدمة ، ممن يحملون مؤهلات علمية معتمدة في دولة الإمارات العربية المتحدة ، إلى جانب فريق إداري وهيئة تدريبية تضم متخصصين مؤهلين وحاصلين على مجموعة من الشهادات المهنية والاعتمادات الدولية ، من أبرزها:</p>
+      <p dir="ltr" className="text-center font-serif text-2xl text-ink">PMP – IFRS – CISA – CIB – MBA – AML, ICAS – TOT</p>
+      <div className={pic}><FramedImg src="/assets/Picture12.png" alt="فريق المعهد في اجتماع عمل" ratio="auto" /></div>
+      <h2 className={h}>الاشتراكات الدولية والعضويات المهنية</h2>
+      <p className={body14}>كما يستفيد المعهد من شبكة واسعة من الخبرات والعضويات المهنية المرتبطة بمنظمات وهيئات تخصصية مرموقة في الولايات المتحدة الأمريكية وأوروبا وأستراليا والشرق الأوسط ودول مجلس التعاون الخليجي ، الأمر الذي يعزز ارتباط برامجه التدريبية بالممارسات المهنية المعاصرة والمعايير والتوجهات الدولية.</p>
+      <p className={body14}>ويعكس هذا التنوع الأكاديمي والمهني التزام المعهد بتوفير بيئة تعليمية وتدريبية تستند إلى المعرفة المتخصصة ، والخبرة التطبيقية ، والكفاءة المهنية ، بما يدعم جودة مخرجاته ويعزز ثقة المستفيدين من خدماته.</p>
+      <div className={pic}><FramedImg src="/assets/Picture22.png" alt="لقاء مهني في بيئة عمل حديثة" ratio="auto" /></div>
+      <h2 className={h}>نبذة مهنية</h2>
+      <p className={body14}>يُعد معهد الاستراتيجيات الإقليمية للخدمات التعليمية مؤسسة متخصصة في تقديم الخدمات التعليمية والتدريبية والتطوير المهني ، ويهدف إلى تطوير القدرات المهنية وتعزيز الكفاءات القيادية من خلال منظومة متكاملة من البرامج المتخصصة التي تجمع بين المعرفة الأكاديمية والتطبيقات العملية وفهم التحولات الاقتصادية والتكنولوجية والتنظيمية.</p>
+      <p className={body14}>ينطلق المعهد من رؤية تستشرف مستقبل التعليم والتدريب في ظل المتغيرات العالمية ، ومواكبة التحولات الاقتصادية والتكنولوجية والتنظيمية التي تشكل ملامح المستقبل . كما يركز على تقديم برامج تعليمية وتدريبية تستجيب لمتطلبات بيئات الأعمال الحديثة ، وتدعم الأفراد والمؤسسات في بناء قدراتهم على التحليل والتخطيط وصناعة القرار.</p>
+      <h3 className="text-xl font-bold">ويركز المعهد على مجموعة من المجالات المهنية والتخصصية ، تشمل:</h3>
+      <ol className="space-y-3">{aboutAreas.map(([t, d], i) => (
+        <li key={t} className={`${card} flex gap-4`}><span className="font-bold text-[#8A6A1F]">{i + 1}.</span><p className={body14}><b className="text-ink">{t}</b> : {d}</p></li>))}</ol>
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">{aboutAreas.map(([t], i) => (
+        <div key={t} className="overflow-hidden rounded-lg border border-line bg-paper shadow-soft"><Img src={`/assets/Picture${i + 1}.png`} alt={t} className="h-auto w-full" /></div>))}</div>
+      <p className={body14}>ويتبنى المعهد نهجاً تعليمياً قائماً على ربط المعرفة بالممارسة ، والاستفادة من الخبرات المهنية وأفضل الممارسات ، وتطوير محتوى تدريبي يواكب المستجدات العالمية ويعزز القدرة على التعامل مع التحديات واستثمار الفرص.</p>
+      <p className={body14}>ومن خلال شراكاته المهنية والتعليمية وتوجهه نحو الابتكار وتبادل المعرفة ، يسعى المعهد إلى الإسهام في إعداد كوادر مؤهلة وقيادات قادرة على استيعاب المتغيرات ، واستشراف المستقبل ، وتحقيق التميز المهني والمؤسسي.</p>
+      <FramedImg src="/assets/Picture10.png" alt="اجتماع استراتيجي حول الخرائط والشراكات" ratio="auto" />
+    </div></Section>
+    <Section><H2>الرؤية والرسالة والفلسفة</H2><div className="grid gap-5 md:grid-cols-2">{D.aboutModal.map((a) => <div key={a.t} className={card}><h3 className="font-bold">{a.t}</h3><p>{a.d}</p></div>)}</div></Section>
+    <Section alt><H2>المحاور الاستراتيجية</H2><div className="mb-8 grid gap-5 md:grid-cols-2">{D.pillars.map((p) => <div key={p} className={`${card} border-s-4 border-s-bronze text-xl font-bold text-ink`}>{p}</div>)}</div>
       <H2>القيم التعليمية</H2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{D.values.map((v) => <div key={v} className={card}>{v}</div>)}</div></Section></>)
 }
 
@@ -39,13 +75,13 @@ export function Healthcare() {
     <Section alt><H2>منهج FS الاستراتيجي للرعاية الصحية</H2>
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{D.approach.map((a, i) => <li key={a} className="relative rounded-lg border border-line bg-paper p-5 lg:after:absolute lg:after:-start-3 lg:after:top-1/2 lg:after:h-px lg:after:w-3 lg:after:bg-bronze last:after:hidden">
         <span className="text-xl font-bold text-bronze">0{i + 1}</span><p className="font-semibold text-ink">{a}</p></li>)}</ol>
-      <p className="mt-4 text-sm">دورة متصلة: تعود المرحلة الخامسة لتغذي المرحلة الأولى.</p><div className="mt-6"><Btn to="/contact?program=الاستراتيجيات الخارجية للرعاية الصحية">استفسر عن التدريب الصحي</Btn></div></Section></>)
+      <p className="mt-4">دورة متصلة: تعود المرحلة الخامسة لتغذي المرحلة الأولى.</p><div className="mt-6"><Btn to="/contact?program=الاستراتيجيات الخارجية للرعاية الصحية">استفسر عن التدريب الصحي</Btn></div></Section></>)
 }
 
 export function Accreditation() {
   return (<><PageHead title="الاعتماد والجودة" sub="ترخيص رسمي في دبي، الإمارات العربية المتحدة." />
     <Section><div className="grid gap-5 md:grid-cols-3">
-      <div className={`${card} border-bronze`}><h3 className="font-bold">تصريح هيئة المعرفة والتنمية البشرية (KHDA)</h3><p className="my-3 text-4xl font-bold text-bronze">{D.KHDA}</p><p className="text-sm">تأكد من التصريح عبر القنوات الرسمية للهيئة.</p></div>
+      <div className={`${card} border-bronze`}><h3 className="font-bold">تصريح هيئة المعرفة والتنمية البشرية (KHDA)</h3><p className="my-3 text-4xl font-bold text-bronze">{D.KHDA}</p><p>تأكد من التصريح عبر القنوات الرسمية للهيئة.</p></div>
       <div className={card}><h3 className="font-bold">معايير الجودة الأكاديمية</h3><p>مراجعة دورية للبرامج ومخرجات التعلم بما يدعم برامج موثوقة ومعترفاً بها.</p></div>
       <div className={card}><h3 className="font-bold">الحوكمة المؤسسية</h3><p>سياسات واضحة للامتثال والنزاهة والشكاوى وخصوصية البيانات.</p></div></div></Section></>)
 }
@@ -75,7 +111,7 @@ export function Media() {
     <Section><div className="mb-8 flex flex-wrap gap-2">{['الكل', ...D.media].map((c) => <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
       className={`rounded-full border px-4 py-1.5 text-sm ${cat === c ? 'border-bronze bg-bronze text-slate' : 'border-line bg-paper'}`}>{c}</button>)}</div>
       <div className="grid gap-5 md:grid-cols-3">{D.articles.filter((a) => cat === 'الكل' || a.cat === cat).map((a) => (
-        <button key={a.id} onClick={() => setOpen(a)} className={`${card} text-start hover:border-bronze`}><span className="text-xs text-bronze">{a.cat}</span><h3 className="font-bold">{a.t}</h3><p className="text-sm">{a.d}</p></button>))}</div></Section>
+        <button key={a.id} onClick={() => setOpen(a)} className={`${card} text-start hover:border-bronze`}><span className="text-xs text-bronze">{a.cat}</span><h3 className="font-bold">{a.t}</h3><p>{a.d}</p></button>))}</div></Section>
     <Modal open={!!open} onClose={() => setOpen(null)} title={open?.t ?? ''}><p className="mb-2 text-sm text-bronze">{open?.cat}</p><p>{open?.body}</p></Modal></>)
 }
 
@@ -83,10 +119,10 @@ export function Resources() {
   const [policy, setPolicy] = useState(false)
   return (<><PageHead title="المصادر والسياسات" />
     <Section><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{D.resources.map((r) => {
-      const inner = <><h3 className="font-bold">{r}</h3><p className="text-sm">{D.resourceDesc[r]}</p></>
+      const inner = <><h3 className="font-bold">{r}</h3><p>{D.resourceDesc[r]}</p></>
       return r === 'السياسات المؤسسية' ? <button key={r} onClick={() => setPolicy(true)} className={`${card} text-start hover:border-bronze`}>{inner}</button>
         : <Link key={r} to="/contact" className={`${card} hover:border-bronze`}>{inner}</Link>})}</div>
-      <div className="mt-10"><SocialIcons size={26} className="gap-5 text-ink" /></div></Section>
+      <div className="mt-10"><SocialIcons size={26} className="gap-x-6 text-ink" labelClass="text-base font-semibold" /></div></Section>
     <Modal open={policy} onClose={() => setPolicy(false)} title="السياسات المؤسسية"><ul className="list-inside list-disc space-y-2">{D.policies.map((p) => <li key={p}>{p}</li>)}</ul></Modal></>)
 }
 
@@ -97,4 +133,12 @@ export function RegionalStrategies() {
       <ol className="space-y-3">{D.regional.dims.map(([t, d], i) => (
         <li key={t} className={`${card} flex gap-4`}><span className="font-bold text-[#8A6A1F]">{i + 1}.</span><p className={body14}><b className="text-ink">{t}</b> : {d}</p></li>))}</ol>
       <div className="mx-auto mt-8 w-full max-w-3xl"><FramedImg src="/assets/4.png" alt="غرفة عمليات ومتابعة دولية" ratio="aspect-[16/9]" /></div></Section></>)
+}
+
+export function Identity() {
+  return (<><PageHead title="رؤيتنا ورسالتنا وقيمنا" />
+    {D.identity.map((x, i) => (
+      <Section key={x.id} alt={i % 2 === 1}><div id={x.id} className="mx-auto grid max-w-4xl scroll-mt-28 items-center gap-8 md:grid-cols-[1fr_2fr]">
+        <Img src={x.img} alt={x.t} className="mx-auto h-auto w-44 rounded-2xl shadow-soft md:w-full" />
+        <div><h2 className="mb-3 text-3xl font-bold">{x.t}</h2><p className={body14}>{x.d}</p></div></div></Section>))}</>)
 }

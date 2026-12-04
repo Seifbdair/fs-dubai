@@ -84,3 +84,10 @@ export const regional = {
     ['البعد المؤسسي', 'تطوير الحوكمة والسياسات والتعاون بين المؤسسات.'],
   ],
 }
+
+// رؤيتنا / رسالتنا / قيمنا — النصوص مؤقتة إلى حين اعتماد التفاصيل الرسمية
+export const identity = [
+  { id: 'vision', t: 'رؤيتنا', img: '/assets/our-vision.png', d: aboutModal[0].d },
+  { id: 'message', t: 'رسالتنا', img: '/assets/our-message.png', d: aboutModal[1].d },
+  { id: 'values', t: 'قيمنا', img: '/assets/our-values.png', d: aboutModal[3].d },
+]
