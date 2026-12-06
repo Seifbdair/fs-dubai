@@ -13,8 +13,10 @@ export default function Home() {
       <FramedImg src="/assets/1.jpeg" alt="رؤية المعهد" ratio="aspect-[16/9]" /></div></section>
     <section className="border-y border-line bg-paper"><div className={`${wrap} flex flex-wrap items-center justify-center gap-6 py-8 md:gap-10`}>
       {identity.map((x) => (
-        <Link key={x.id} to={`/vision#${x.id}`} aria-label={x.t} title={x.t} className="group block w-36 sm:w-44 md:w-52">
-          <Img src={x.img} alt={x.t} className="h-auto w-full rounded-2xl shadow-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03]" /></Link>))}</div></section>
+        <Link key={x.id} to={`/vision#${x.id}`} aria-label={x.t} title={x.t} className="group block w-32 sm:w-40 md:w-44">
+          <div className="relative rounded-full bg-gradient-to-br from-[#FFF0B8] via-[#D9A43A] to-[#A97120] p-1.5 shadow-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.04]">
+            <div className="pointer-events-none absolute inset-[3px] z-10 rounded-full border border-[#FFF8DE]/90" />
+            <Img src={x.img} alt={x.t} className="aspect-square w-full rounded-full object-cover" /></div></Link>))}</div></section>
     <Section alt><div className="grid items-center gap-8 lg:grid-cols-[1.8fr_1fr]">
       <FramedImg src="/assets/2.jpeg" alt="اجتماع حول الإستراتيجيات الإقليمية" ratio="aspect-[16/10]" />
       <div><h2 className="mb-5 text-3xl font-bold leading-[1.6] md:text-4xl">مفهوم الإستراتيجيات<br /><span className="text-[#C99A3E]">الإقليمية</span></h2>

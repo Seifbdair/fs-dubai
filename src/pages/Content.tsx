@@ -18,8 +18,6 @@ export function About() {
   const h = 'text-2xl font-bold'
   const pic = 'mx-auto w-full max-w-2xl'
   return (<><PageHead title="من نحن" sub="معهد خدمات الدعم التعليمي والتدريب المهني في دبي." />
-    <Section tight><div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]"><FramedImg src="/assets/3.jpeg" alt="قاعة المؤتمرات" ratio="auto" />
-      <p className={body14}>يلتزم معهد الإستراتيجيات الإقليمية للخدمات التعليمية بتطوير الكفاءات المهنية في قطاع الرعاية الصحية ومجالات الإدارة من خلال التفكير الاستراتيجي، والتدريب المبتكر، والمنهجيات الاستشرافية لإدارة الرعاية الصحية.</p></div></Section>
     <Section alt tight><div id="overview" className="mx-auto max-w-4xl scroll-mt-28 space-y-6">
       <h2 className="text-3xl font-bold">نبذة عن المعهد</h2>
       <h2 className={h}>المؤهلات الأكاديمية والخبرات المهنية</h2>
@@ -44,9 +42,7 @@ export function About() {
       <p className={body14}>ومن خلال شراكاته المهنية والتعليمية وتوجهه نحو الابتكار وتبادل المعرفة ، يسعى المعهد إلى الإسهام في إعداد كوادر مؤهلة وقيادات قادرة على استيعاب المتغيرات ، واستشراف المستقبل ، وتحقيق التميز المهني والمؤسسي.</p>
       <FramedImg src="/assets/Picture10.png" alt="اجتماع استراتيجي حول الخرائط والشراكات" ratio="auto" />
     </div></Section>
-    <Section><H2>الرؤية والرسالة والفلسفة</H2><div className="grid gap-5 md:grid-cols-2">{D.aboutModal.map((a) => <div key={a.t} className={card}><h3 className="font-bold">{a.t}</h3><p>{a.d}</p></div>)}</div></Section>
-    <Section alt><H2>المحاور الاستراتيجية</H2><div className="mb-8 grid gap-5 md:grid-cols-2">{D.pillars.map((p) => <div key={p} className={`${card} border-s-4 border-s-bronze text-xl font-bold text-ink`}>{p}</div>)}</div>
-      <H2>القيم التعليمية</H2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{D.values.map((v) => <div key={v} className={card}>{v}</div>)}</div></Section></>)
+   </>)
 }
 
 export function Qualifications() {
@@ -136,9 +132,25 @@ export function RegionalStrategies() {
 }
 
 export function Identity() {
+  const tag = 'text-start text-2xl font-bold leading-[1.7] text-[#8A6A1F]'
+  const sub = 'text-2xl font-bold'
   return (<><PageHead title="رؤيتنا ورسالتنا وقيمنا" />
-    {D.identity.map((x, i) => (
-      <Section key={x.id} alt={i % 2 === 1}><div id={x.id} className="mx-auto grid max-w-4xl scroll-mt-28 items-center gap-8 md:grid-cols-[1fr_2fr]">
-        <Img src={x.img} alt={x.t} className="mx-auto h-auto w-44 rounded-2xl shadow-soft md:w-full" />
-        <div><h2 className="mb-3 text-3xl font-bold">{x.t}</h2><p className={body14}>{x.d}</p></div></div></Section>))}</>)
+    <Section tight><div id="vision" className="mx-auto max-w-4xl scroll-mt-28 space-y-5">
+      <h2 className="text-3xl font-bold">رؤية المعهد</h2>
+        <p className={tag}>المعرفة تصنع المستقبل، والاستراتيجية تقود التغيير.</p>
+        <p className={body14}>مؤسسة تعليمية وتدريبية رائدة في تطوير المعرفة والقدرات المهنية والاستراتيجية، وهو منصة متقدمة لإعداد الكفاءات القيادية والمتخصصة القادرة على استيعاب التحولات العالمية، واستشراف المستقبل، وصناعة القرارات المؤثرة ، من خلال تقديم برامج تعليمية وتدريبية بمعايير مهنية وأكاديمية رفيعة ، تسهم في تعزيز التنافسية المؤسسية والتنمية المستدامة على المستويين المؤسسي والمهني.</p>
+      <div className="mx-auto w-full max-w-xl"><FramedImg src="/assets/vision.png" alt="رؤية المعهد" ratio="aspect-[971/899]" /></div></div></Section>
+    <Section alt tight><div id="message" className="mx-auto max-w-4xl scroll-mt-28 space-y-5">
+      <h2 className="text-3xl font-bold">الرسالة</h2>
+      <p className={tag}>تمكين العقول ، وتطوير القدرات ، وصناعة المستقبل .</p>
+      <p className={body14}>تقديم خدمات تعليمية وتدريبية واستشارية متخصصة، ترتكز على المعرفة العلمية والتطبيقات المهنية وأفضل الممارسات الدولية، من خلال تطوير برامج نوعية تسهم في بناء القدرات البشرية، وتأهيل الكفاءات المهنية والقيادية، وتعزيز مهارات التفكير الاستراتيجي والتحليل وصناعة القرار.</p>
+      <p className={body14}>ونسعى إلى ربط المعرفة بالتطبيق العملي، ومواكبة التحولات الاقتصادية والإدارية والتكنولوجية والقانونية، وتوفير بيئة تعليمية محفزة على الابتكار والتطوير المستمر، بما يدعم التميز المؤسسي والتنافسية والتنمية المستدامة.</p>
+      <h3 className={sub}>ركائز رسالة المعهد</h3>
+      <FramedImg src="/assets/message.png" alt="ركائز رسالة المعهد" ratio="aspect-[1376/768]" /></div></Section>
+    <Section tight><div id="values" className="mx-auto max-w-4xl scroll-mt-28 space-y-5">
+      <h2 className="text-3xl font-bold">القيم</h2>
+      <h3 className={sub}>القيم المؤسسية</h3>
+      <p className={body14}>تستند هوية المعهد وممارساته المؤسسية إلى منظومة من القيم والمبادئ التي توجه أداءه التعليمي والتدريبي والاستشاري، وترسخ التزامه بالتميز والجودة والنزاهة والابتكار، وتسهم في بناء بيئة معرفية ومهنية قادرة على مواكبة المتغيرات وصناعة الفرص المستقبلية.</p>
+      <h3 className={sub}>القيم الأساسية للمعهد</h3>
+      <FramedImg src="/assets/v.png" alt="القيم الأساسية للمعهد" ratio="aspect-[1376/768]" /></div></Section></>)
 }
