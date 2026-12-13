@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { KHDA, identity, regional, tracks } from '../data/instituteData'
+import { KHDA, identity, regional } from '../data/instituteData'
+import TrainingCarousel from '../components/Training Carousel'
 import { Btn, FramedImg, body14, card, H2, Img, Section, wrap } from '../components/ui'
 
 export default function Home() {
@@ -22,10 +23,7 @@ export default function Home() {
       <div><h2 className="mb-5 text-3xl font-bold leading-[1.6] md:text-4xl">مفهوم الإستراتيجيات<br /><span className="text-[#C99A3E]">الإقليمية</span></h2>
         <div className="flex items-center rounded-sm border border-[#E9B93A] bg-[#FBDB75] p-6 lg:min-h-[21rem]"><p className={`${body14} text-ink`}>{regional.intro}</p></div>
         <div className="mt-6 flex justify-end"><Btn to="/regional-strategies">تصفح المزيد</Btn></div></div></div></Section>
-    <Section><H2>مؤهلات وبرامج مميزة</H2>
-      <div className="grid gap-5 md:grid-cols-2">{tracks.slice(0, 4).map((t) => (
-        <Link key={t.id} to={`/qualifications?track=${t.id}`} className={`${card} hover:border-bronze`}><span className="text-sm font-semibold text-bronze">{t.n}</span><h3 className="text-lg font-bold">{t.title}</h3><p className="mt-1">{t.items.slice(0, 3).join('، ')}…</p></Link>))}</div>
-      <div className="mt-8"><Btn to="/qualifications">عرض جميع المؤهلات والبرامج</Btn></div></Section>
+    <TrainingCarousel />
     <Section alt><div className="grid gap-5 md:grid-cols-2">
       <div className={`${card} border-bronze`}><h3 className="font-bold">تدريب مهني ودعم تعليمي معتمد في دبي</h3><p>رقم تصريح هيئة المعرفة والتنمية البشرية (KHDA): <b className="text-ink">{KHDA}</b></p></div>
       <div className="rounded-lg bg-slate p-6 text-white"><h3 className="mb-2 text-xl font-bold text-white">ابدأ رحلتك المهنية معنا</h3><p className="mb-4 text-white/80">أرسل استفسارك وسنعود إليك.</p><Btn to="/contact">تواصل معنا</Btn></div></div></Section>

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { Search } from 'lucide-react'
 import * as D from '../data/instituteData'
+import TrainingCarousel from '../components/Training Carousel'
 import { FramedImg, Btn, body14, SocialIcons, card, H2, Img, Modal, PageHead, Section } from '../components/ui'
 
 const aboutAreas = [
@@ -46,22 +46,9 @@ export function About() {
 }
 
 export function Qualifications() {
-  const [sp, setSp] = useSearchParams()
-  const [q, setQ] = useState('')
-  const cat = sp.get('track') ?? 'all'
-  const list = useMemo(() => D.tracks.filter((t) => (cat === 'all' || t.id === cat) && (t.title + t.items.join(' ')).includes(q.trim())), [q, cat])
-  return (<><PageHead title="المؤهلات والبرامج التدريبية" sub="سبعة مجالات تدريبية: ابحث، صفِّ، واطّلع على التفاصيل." />
-    <Section><label className="mb-5 block max-w-md"><span className="sr-only">بحث</span><div className="relative"><Search size={18} className="absolute start-3 top-3.5" />
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن برنامج أو موضوع" className="w-full rounded-md border border-line bg-paper py-3 pe-3 ps-10" /></div></label>
-      <div className="mb-8 flex flex-wrap gap-2" role="tablist">{[{ id: 'all', title: 'الكل' }, ...D.tracks].map((t) => (
-        <button key={t.id} role="tab" aria-selected={cat === t.id} onClick={() => setSp(t.id === 'all' ? {} : { track: t.id })}
-          className={`rounded-full border px-4 py-1.5 text-sm ${cat === t.id ? 'border-bronze bg-bronze text-slate' : 'border-line bg-paper hover:border-bronze'}`}>{t.title}</button>))}</div>
-      {!list.length && <p className="py-10 text-center">لا توجد برامج مطابقة. جرّب كلمات أخرى أو اختر «الكل».</p>}
-      <div className="grid gap-5">{list.map((t) => (
-        <details key={t.id} open={cat === t.id} className={`${card} group`}><summary className="cursor-pointer list-none">
-          <span className="text-sm font-semibold text-bronze">{t.n}{t.featured && ' · برنامج مميز'}</span><h3 className="text-xl font-bold">{t.title}</h3></summary>
-          <ul className="my-4 grid list-inside list-disc gap-1 sm:grid-cols-2">{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
-          <Btn to={`/contact?program=${encodeURIComponent(t.title)}`}>استفسر عن هذا البرنامج</Btn></details>))}</div></Section></>)
+  const [sp] = useSearchParams()
+  return (<><PageHead title="المؤهلات والبرامج التدريبية" sub="عشر فئات تدريبية متخصصة: تنقّل بين البطاقات واطّلع على مجالات كل فئة." />
+    <TrainingCarousel heading={false} focus={sp.get('track')} inquire /></>)
 }
 
 export function Healthcare() {
@@ -71,7 +58,7 @@ export function Healthcare() {
     <Section alt><H2>منهج FS الاستراتيجي للرعاية الصحية</H2>
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{D.approach.map((a, i) => <li key={a} className="relative rounded-lg border border-line bg-paper p-5 lg:after:absolute lg:after:-start-3 lg:after:top-1/2 lg:after:h-px lg:after:w-3 lg:after:bg-bronze last:after:hidden">
         <span className="text-xl font-bold text-bronze">0{i + 1}</span><p className="font-semibold text-ink">{a}</p></li>)}</ol>
-      <p className="mt-4">دورة متصلة: تعود المرحلة الخامسة لتغذي المرحلة الأولى.</p><div className="mt-6"><Btn to="/contact?program=الاستراتيجيات الخارجية للرعاية الصحية">استفسر عن التدريب الصحي</Btn></div></Section></>)
+      <p className="mt-4">دورة متصلة: تعود المرحلة الخامسة لتغذي المرحلة الأولى.</p><div className="mt-6"><Btn to="/contact?program=الإستراتيجيات الإقليمية للرعاية الصحية">استفسر عن التدريب الصحي</Btn></div></Section></>)
 }
 
 export function Accreditation() {
