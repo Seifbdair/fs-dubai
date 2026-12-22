@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CONTACT, KHDA, tracks } from '../data/instituteData'
@@ -6,7 +7,7 @@ import { PageHead, Section } from '../components/ui'
 
 const KEY = 'fs-draft'
 const f0 = { name: '', email: '', program: '', msg: '' }
-const inp = 'w-full rounded-md border border-line bg-paper px-3 py-2.5'
+const L = ({ t, children }: { t: string; children: ReactNode }) => <label className="block"><span className="mb-1.5 block font-bold text-ink">{t}</span>{children}</label>
 
 export default function ContactPage() {
   const [sp] = useSearchParams()
@@ -49,18 +50,19 @@ export default function ContactPage() {
     setSending(false)
   }
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value })
-  const E = ({ k }: { k: string }) => err[k] ? <p role="alert" className="mt-1 text-sm text-red-700">{err[k]}</p> : null
-  const L = ({ children }: { children: string }) => <label className="mb-1 block font-semibold text-ink">{children}</label>
-  return (<><PageHead title="تواصل معنا" sub="أرسل استفسارك دون الحاجة لخادم: عبر البريد الإلكتروني أو الاتصال بنا هاتفياً." />
-    <Section><div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
-      <div className="space-y-2"><h2 className="text-xl font-bold">معهد الإستراتيجيات الإقليمية للخدمات التعليمية ذ.م.م</h2><p>دبي، الإمارات العربية المتحدة</p><p>تصريح KHDA: {KHDA}</p><p>الهاتف الأرضي: <a href={`tel:${CONTACT.tel}`} dir="ltr" className="font-semibold text-ink hover:text-bronze">{CONTACT.phone}</a></p></div>
-      <form onSubmit={(e) => e.preventDefault()} noValidate className="space-y-4 rounded-lg border border-line bg-paper p-6 shadow-soft">
-        <div><L>الاسم الكامل</L><input className={inp} value={f.name} onChange={set('name')} placeholder="اكتب اسمك الكامل" /><E k="name" /></div>
-        <div><L>البريد الإلكتروني</L><input type="email" dir="ltr" className={`${inp} text-end`} value={f.email} onChange={set('email')} placeholder="name@example.com" /><E k="email" /></div>
-        <div><L>المجال التدريبي المهتم به</L><select className={inp} value={f.program} onChange={set('program')}><option value="">اختر المجال</option>{opts.map((o) => <option key={o}>{o}</option>)}</select></div>
-        <div><L>الرسالة</L><textarea rows={4} className={inp} value={f.msg} onChange={set('msg')} placeholder="اكتب استفسارك هنا" /><E k="msg" /></div>
-        <div className="flex flex-wrap gap-2 text-sm font-semibold">
-          <button onClick={send} disabled={sending} className="rounded-md bg-bronze px-5 py-2.5 text-slate hover:bg-bronzeHi disabled:opacity-60">{sending ? 'جارٍ الإرسال…' : 'إرسال الاستفسار'}</button>
-          <button onClick={() => act('copy')} className="rounded-md border border-line px-4 py-2.5 text-ink hover:border-bronze">نسخ نص الاستفسار</button></div></form></div></Section>
-    <AnimatePresence>{toast && <motion.div role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="fixed bottom-6 start-6 z-[80] rounded-md bg-slate px-5 py-3 text-white shadow-soft">{toast}</motion.div>}</AnimatePresence></>)
+  const E = (k: string) => err[k] ? <span role="alert" className="mt-1 block text-sm text-red-700">{err[k]}</span> : null
+  return (<><PageHead title="تواصل معنا" sub="أرسل استفسارك عبر النموذج أو اتصل بنا هاتفياً." />
+    <Section><div className="grid gap-14 lg:grid-cols-[1fr_1.3fr]">
+      <div className="space-y-5"><h2 className="text-3xl">معهد الإستراتيجيات الإقليمية للخدمات التعليمية ذ.م.م</h2>
+        <a href={`tel:${CONTACT.tel}`} dir="ltr" className="block text-end text-[2.1rem] font-bold leading-tight text-ink transition-colors hover:text-goldInk md:text-[2.8rem]">{CONTACT.phone}</a>
+        <p>دبي، الإمارات العربية المتحدة</p><p>تصريح هيئة المعرفة والتنمية البشرية (KHDA): <b className="text-ink">{KHDA}</b></p></div>
+      <form onSubmit={(e) => { e.preventDefault(); send() }} noValidate className="space-y-5 rounded-[2.2rem] bg-white p-7 shadow-[0_50px_100px_-50px_rgba(10,18,48,.5)] md:p-10">
+        <L t="الاسم الكامل"><input className="field" autoComplete="name" value={f.name} onChange={set('name')} placeholder="اكتب اسمك الكامل" />{E('name')}</L>
+        <L t="البريد الإلكتروني"><input type="email" dir="ltr" autoComplete="email" className="field text-end" value={f.email} onChange={set('email')} placeholder="name@example.com" />{E('email')}</L>
+        <L t="المجال التدريبي المهتم به"><select className="field" value={f.program} onChange={set('program')}><option value="">اختر المجال</option>{opts.map((o) => <option key={o}>{o}</option>)}</select></L>
+        <L t="الرسالة"><textarea rows={5} className="field" value={f.msg} onChange={set('msg')} placeholder="اكتب استفسارك هنا" />{E('msg')}</L>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <button type="submit" disabled={sending} className="btn btn-gold disabled:opacity-60">{sending ? 'جارٍ الإرسال…' : 'إرسال الاستفسار'}</button>
+          <button type="button" onClick={() => act('copy')} className="btn btn-ghost text-ink">نسخ نص الاستفسار</button></div></form></div></Section>
+    <AnimatePresence>{toast && <motion.div role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="fixed bottom-6 start-6 z-[80] rounded-full bg-navy px-6 py-3 text-white shadow-2xl ring-1 ring-gold/50">{toast}</motion.div>}</AnimatePresence></>)
 }

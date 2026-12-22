@@ -1,9 +1,12 @@
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: { extend: {
-    colors: { canvas: '#F7F2E9', sand: '#EFE5D5', slate: '#241B17', bronze: '#C99A3E', bronzeHi: '#E4C77C', paper: '#FFFDF8', ink: '#2B1A10', body: '#222222', line: '#E3D5B8' },
+    colors: {
+      night: '#050A1E', navy: '#0C1738', steel: '#1B2A57', // الأقسام الداكنة
+      gold: '#E3B34A', goldHi: '#FFE2A0', goldInk: '#85600F', // goldInk: الذهبي المقروء على الخلفية الفاتحة
+      ice: '#EDF1FA', ink: '#0A1230', mist: '#A9B7D9', body: '#3B4768', line: '#CBD5EA',
+    },
     fontFamily: { sans: ['"Al Jazeera Arabic"', '"IBM Plex Sans Arabic"', 'sans-serif'] },
-    boxShadow: { soft: '0 8px 30px -12px rgba(36,23,15,.14)' },
   } },
   plugins: [],
 }

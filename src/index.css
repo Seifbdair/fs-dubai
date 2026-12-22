@@ -1,21 +1,53 @@
 @font-face{font-family:'Al Jazeera Arabic';font-weight:400;font-display:swap;src:url('/fonts/Aljazeera%20Regular.ttf') format('truetype')}
 @font-face{font-family:'Al Jazeera Arabic';font-weight:700;font-display:swap;src:url('/fonts/Aljazeera%20bold.ttf') format('truetype')}
 @tailwind base;@tailwind components;@tailwind utilities;
-html{scroll-behavior:smooth}
-body{font-size:1.0625rem;@apply overflow-x-hidden bg-canvas font-sans leading-[1.8] text-body antialiased}
-p{text-align:justify}
-h1,h2,h3,h4{font-weight:700}
-h1,h2,h3,h4{@apply text-ink leading-snug}
-*:focus-visible{outline:2px solid #B58938;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* شريط «مجالات التدريب» — مطابق للنسخة الإنجليزية ومعكوس لاتجاه RTL */
-.fs-training{background:radial-gradient(at 92% 8%,rgba(218,177,91,.16),transparent 36%),radial-gradient(at 6% 92%,rgba(218,177,91,.13),transparent 34%),linear-gradient(235deg,#F8F0E4 0%,#FFFAF2 52%,#F3E7D7 100%)}
-.fs-training::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(rgba(151,105,36,.32) .7px,transparent .7px);background-size:18px 18px;-webkit-mask-image:linear-gradient(270deg,#000,transparent 70%);mask-image:linear-gradient(270deg,#000,transparent 70%)}
-.fs-card::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:4px;background:linear-gradient(270deg,#8D5B14,#E7C66E,#B27A1E)}
-.fs-card::after{content:"";position:absolute;z-index:-1;left:-52px;bottom:-75px;width:170px;height:170px;border:1px solid rgba(187,137,53,.12);border-radius:50%;box-shadow:0 0 0 16px rgba(187,137,53,.035),0 0 0 34px rgba(187,137,53,.024)}
-.fs-track{scrollbar-width:thin;scrollbar-color:#C7963D rgba(116,82,37,.1)}
-.fs-track::-webkit-scrollbar{height:6px}
-.fs-track::-webkit-scrollbar-track{background:rgba(116,82,37,.1);border-radius:20px}
-.fs-track::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#D8B45E,#9F6B19);border-radius:20px}
-@media (hover:none){.fs-card:hover{transform:none}}
-@media (prefers-reduced-motion:reduce){.fs-track{scroll-behavior:auto}}
+
+@layer base{
+  html{scroll-behavior:smooth;background:#050A1E;scrollbar-color:#C9942B #0C1738}
+  body{font-size:1.0625rem;@apply overflow-x-hidden bg-night font-sans leading-[1.9] text-body antialiased}
+  h1,h2,h3,h4{@apply font-bold leading-[1.35] text-ink}
+  *:focus-visible{outline:2px solid #E3B34A;outline-offset:3px;border-radius:6px}
+  ::selection{background:#E3B34A;color:#050A1E}
+}
+
+@layer components{
+  /* قسم داكن: يقلب ألوان النصوص تلقائياً */
+  .dark-band{@apply bg-night text-mist}
+  .dark-band :is(h1,h2,h3,h4){@apply text-white}
+  .ice-band{@apply bg-ice text-body}
+  .glass{background:rgba(10,19,53,.86);border:1px solid rgba(169,183,217,.18);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+  .btn{@apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[1.05rem] font-bold leading-normal transition duration-300}
+  .btn-gold{background:linear-gradient(180deg,#FFE2A0,#E3B34A 60%,#C9942B);color:#0A1230;box-shadow:0 10px 40px -10px rgba(227,179,74,.65),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn-gold:hover{box-shadow:0 14px 50px -6px rgba(227,179,74,.9),inset 0 1px 0 rgba(255,255,255,.6);filter:brightness(1.06)}
+  .btn-ghost{border:1px solid currentColor}
+  .btn-ghost:hover{@apply border-gold bg-gold text-ink}
+  .field{@apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-ink transition placeholder:text-body/60 focus:border-goldInk focus:outline-none focus:ring-4 focus:ring-gold/25}
+}
+
+/* عنوان بلمعة معدنية */
+.metal{background:linear-gradient(180deg,#fff 30%,#FFE2A0 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+
+/* الهيرو */
+.sky{background:radial-gradient(60% 55% at 50% 100%,#17306F 0%,rgba(12,23,56,.75) 45%,transparent 75%),#050A1E}
+.halo{background:radial-gradient(circle,rgba(90,140,255,.38) 0%,rgba(70,110,230,.16) 52%,transparent 70%)}
+
+/* بطاقة داكنة بضوء يتبع المؤشر */
+.beam{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#14235A 0%,#0A1335 55%,#070D26 100%)}
+.beam::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--x,50%) var(--y,0%),rgba(227,179,74,.30),transparent 70%)}
+.beam::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(420px circle at var(--x,80%) var(--y,0%),#FFE2A0,rgba(169,183,217,.16) 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.beam:hover::before,.beam:focus-within::before{opacity:1}
+
+.track{scrollbar-width:none;padding-inline:max(20px,calc((100vw - 1200px)/2));scroll-padding-inline:max(20px,calc((100vw - 1200px)/2))}
+.track::-webkit-scrollbar{display:none}
+
+/* شاشة الانتقال بين الصفحات */
+.curtain{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 50%,#142765 0%,#050A1E 45%);animation:curtain .85s cubic-bezier(.7,0,.2,1) forwards}
+.curtain i{display:block;height:2px;width:120px;margin:18px auto 0;border-radius:2px;background:linear-gradient(270deg,#E3B34A,#FFE2A0);transform-origin:right;animation:load .55s ease-out both}
+@keyframes curtain{0%,58%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .curtain{display:none}
+  *,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

@@ -3,32 +3,61 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X } from 'lucide-react'
 import { social } from '../data/instituteData'
+import Globe from './Globe'
 
-export const wrap = 'mx-auto max-w-6xl px-5'
-// حجم نص الفقرات: ما يعادل 14pt في Word (≈ 18.67px)
-export const body14 = 'text-[1.167rem] leading-[2]'
-export const card = 'rounded-lg border border-line bg-paper p-6 shadow-soft'
+export const wrap = 'mx-auto w-full max-w-[1240px] px-5'
+export const lead = 'text-[1.15rem] leading-[2.05]'
 
 export function Btn({ to, onClick, children, ghost }: { to?: string; onClick?: () => void; children: ReactNode; ghost?: boolean }) {
-  const c = `inline-block rounded-md px-6 py-3 font-semibold transition-colors ${ghost ? 'border border-line bg-paper text-ink hover:border-bronze' : 'bg-bronze text-slate hover:bg-bronzeHi'}`
-  return to ? <Link to={to} className={c}>{children}</Link> : <button onClick={onClick} className={c}>{children}</button>
+  const c = `btn ${ghost ? 'btn-ghost' : 'btn-gold'}`
+  return to ? <Link to={to} className={c}>{children}</Link> : <button type="button" onClick={onClick} className={c}>{children}</button>
 }
 
-export const Section = ({ children, alt, tight }: { children: ReactNode; alt?: boolean; tight?: boolean }) => (
-  <section className={alt ? 'bg-sand' : ''}><div className={`${wrap} ${tight ? 'py-8 md:py-12' : 'py-16 md:py-24'}`}>{children}</div></section>
+export const Section = ({ children, dark, id }: { children: ReactNode; dark?: boolean; id?: string }) => (
+  <section id={id} className={`scroll-mt-24 ${dark ? 'dark-band' : 'ice-band'}`}><div className={`${wrap} py-16 md:py-24`}>{children}</div></section>
 )
-export const H2 = ({ children }: { children: ReactNode }) => <h2 className="mb-8 text-3xl font-bold">{children}</h2>
+export const H2 = ({ children }: { children: ReactNode }) => <h2 className="mb-8 max-w-3xl text-3xl md:text-[2.75rem]">{children}</h2>
 
+// رأس الصفحات الداخلية: عنوان كبير والكرة الأرضية تشرق من الطرف
 export const PageHead = ({ title, sub }: { title: string; sub?: string }) => (
-  <div className="border-b border-line bg-sand"><div className={`${wrap} py-10`}>
-    <h1 className="text-4xl font-bold md:text-5xl">{title}</h1>{sub && <p className="mt-3 max-w-2xl text-lg">{sub}</p>}</div></div>
+  <div className="sky dark-band relative overflow-hidden">
+    <div aria-hidden="true" className="absolute -bottom-[42%] -left-[34%] aspect-square w-[95%] opacity-70 md:-bottom-[75%] md:-left-[6%] md:w-[620px] md:opacity-100">
+      <div className="halo absolute inset-0" /><Globe className="relative w-full" />
+    </div>
+    <div className={`${wrap} relative pb-20 pt-40 md:pb-28 md:pt-52`}>
+      <h1 className="metal max-w-3xl pb-2 text-[2.6rem] leading-[1.3] md:text-[4.2rem]">{title}</h1>
+      {sub && <p className="mt-4 max-w-xl text-lg text-[#D5DEF5] md:text-xl">{sub}</p>}
+    </div>
+  </div>
 )
 
 export function Img({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const [bad, setBad] = useState(false)
-  return bad ? <div role="img" aria-label={alt} className={className} style={{ background: 'linear-gradient(135deg,#F2EFE9,#B58938 160%)', minHeight: 200 }} />
+  return bad ? <div role="img" aria-label={alt} className={className} style={{ background: 'linear-gradient(135deg,#1B2A57,#0C1738)', minHeight: 200 }} />
     : <img src={src} alt={alt} className={className} onError={() => setBad(true)} loading="lazy" />
 }
+
+// تبويبات بكبسولة ذهبية تنزلق إلى الخيار المحدد
+export function Tabs<T extends string>({ items, value, onChange, label }: { items: { id: T; t: string }[]; value: T; onChange: (v: T) => void; label: string }) {
+  const uid = useId()
+  return (
+    <div role="group" aria-label={label} className="mb-10 inline-flex max-w-full flex-wrap gap-1 rounded-[1.8rem] bg-white p-1.5 shadow-[0_10px_40px_-18px_rgba(10,18,48,.35)]">
+      {items.map((x) => (
+        <button key={x.id} type="button" aria-pressed={value === x.id} onClick={() => onChange(x.id)} className={`relative rounded-full px-5 py-2 font-bold transition-colors ${value === x.id ? 'text-goldHi' : 'text-body hover:text-ink'}`}>
+          {value === x.id && <motion.span layoutId={uid} transition={{ type: 'spring', stiffness: 420, damping: 36 }} className="absolute inset-0 rounded-full bg-navy" />}
+          <span className="relative">{x.t}</span>
+        </button>))}
+    </div>
+  )
+}
+
+// صفوف «عنوان ← شرح» تضيء عند المرور
+export const Rows = ({ items }: { items: string[][] }) => (
+  <dl className="border-t border-line">{items.map(([t, d]) => (
+    <div key={t} className="group grid gap-1 border-b border-line py-6 transition-[padding,background-color] duration-300 hover:bg-white hover:ps-5 md:grid-cols-[1fr_1.5fr] md:gap-10 md:py-7">
+      <dt className="text-xl font-bold text-ink md:text-2xl">{t}</dt><dd className="text-[1.1rem]">{d}</dd>
+    </div>))}</dl>
+)
 
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   useEffect(() => {
@@ -38,11 +67,11 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
   }, [open, onClose])
   return (
     <AnimatePresence>{open && (
-      <motion.div className="fixed inset-0 z-[60] grid place-items-center bg-slate/50 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-        <motion.div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }}
-          className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-paper p-7 shadow-soft">
-          <div className="mb-4 flex items-start justify-between gap-4"><h3 className="text-2xl font-bold">{title}</h3>
-            <button onClick={onClose} aria-label="إغلاق"><X /></button></div>{children}
+      <motion.div className="fixed inset-0 z-[90] grid place-items-center bg-night/75 p-4 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+        <motion.div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: .96, opacity: 0 }}
+          className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] bg-white p-8 text-body">
+          <div className="mb-4 flex items-start justify-between gap-4"><h3 className="text-2xl">{title}</h3>
+            <button type="button" autoFocus onClick={onClose} aria-label="إغلاق" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ice text-ink transition hover:bg-gold"><X size={20} /></button></div>{children}
         </motion.div></motion.div>)}</AnimatePresence>
   )
 }
@@ -76,7 +105,7 @@ export function SocialIcons({ size = 18, className = '', labelClass = 'text-xs',
   return (
     <span className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${className}`}>
       {social.map((s) => (
-        <a key={s.href} href={s.href} target="_blank" rel="noreferrer" aria-label={brandNames[kind(s.href)]} title={brandNames[kind(s.href)]} className="flex items-center gap-2 transition-colors hover:text-bronze">
+        <a key={s.href} href={s.href} target="_blank" rel="noreferrer" aria-label={brandNames[kind(s.href)]} title={brandNames[kind(s.href)]} className="flex items-center gap-2 transition-colors hover:text-gold">
           <span className={labelClass} dir="ltr">{brandNames[kind(s.href)]}</span>
           <Logo kind={kind(s.href)} size={size} dark={dark} />
         </a>
@@ -85,19 +114,13 @@ export function SocialIcons({ size = 18, className = '', labelClass = 'text-xs',
   )
 }
 
-// صورة بإطار ذهبي مزدوج (مثل الموقع الإنجليزي)
-export function FramedImg({ src, alt, ratio = 'aspect-[16/9]' }: { src: string; alt: string; ratio?: string }) {
-  return (
-    <div className="relative rounded-[1.7rem_1.2rem_1.9rem_1.2rem] bg-gradient-to-br from-[#FFF0B8] via-[#D9A43A] to-[#A97120] p-2 shadow-soft">
-      <div className="pointer-events-none absolute inset-1 z-10 rounded-[1.4rem_1rem_1.6rem_1rem] border border-[#FFF8DE]/90" />
-      <Img src={src} alt={alt} className={`${ratio === 'auto' ? 'h-auto' : `${ratio} object-cover`} w-full rounded-[1.2rem_0.8rem_1.4rem_0.8rem]`} />
-    </div>
-  )
-}
+export const Photo = ({ src, alt, className = '' }: { src: string; alt: string; className?: string }) => (
+  <Img src={src} alt={alt} className={`h-auto w-full rounded-[2rem] shadow-[0_40px_80px_-40px_rgba(10,18,48,.6)] ${className}`} />
+)
 
 // زر «عودة»: يرجع إلى الصفحة (والمكان) التي دخلت منها، وإن فُتح الرابط مباشرة يذهب للرئيسية
 export function BackButton() {
   const nav = useNavigate()
   const { key } = useLocation()
-  return <Btn onClick={() => (key !== 'default' ? nav(-1) : nav('/'))}><ArrowRight size={18} className="me-2 inline" />عودة</Btn>
+  return <Btn ghost onClick={() => (key !== 'default' ? nav(-1) : nav('/'))}><ArrowRight size={18} />عودة</Btn>
 }
